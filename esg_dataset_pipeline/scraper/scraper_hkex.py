@@ -1,6 +1,7 @@
 import hashlib
 import logging
 import pathlib
+import json
 import time
 
 import pandas as pd
@@ -97,7 +98,7 @@ formatter = CustomFormatter()
 
 
 def main():
-    df = pd.read_excel('HK-listedco_industrycode.xlsx')
+    df = pd.read_excel('./HK-listedco_industrycode.xlsx')
     banks = df[df['GICS Ind Name']=='Banks']
     for index, row in banks.iterrows():
         ticker, cname = row["Ticker"], row["Name"]
@@ -107,9 +108,22 @@ def main():
         symbol = ticker.split()[0]
         if not symbol.isdigit():
             continue
-
+        
+        url_get_id = "https://www1.hkexnews.hk/search/prefix.do?&callback=callback&lang=EN&type=A" \
+                     "&name={}&market=SEHK&_=1675904168784".format(symbol)
+        result = requests.get(url_get_id).content.decode('utf-8')[9:-3]
+        result = json.loads(result)
+        
+        stockId = -1
+        for stockInfo in result['stockInfo']:
+            if int(stockInfo['code']) == int(symbol):
+                stockId = stockInfo['stockId']
+                break
+        if stockId == -1:
+            continue
+        
         url = "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=EN&category=0&market=SEHK&searchType=1&documentType" \
-              "=&t1code=40000&t2Gcode=-2&t2code=-2&stockId={}&from={}&to={}&MB-Daterange=0&title= ".format(symbol,
+              "=&t1code=40000&t2Gcode=-2&t2code=-2&stockId={}&from={}&to={}&MB-Daterange=0&title= ".format(stockId,
                                                                                                            from_date,
                                                                                                            to_date)
         x = requests.get(url)

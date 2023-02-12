@@ -1,12 +1,19 @@
 import hashlib
 import logging
 import pathlib
+import json
 import time
 
 import pandas as pd
 import requests
 import bs4
 import os
+from requests.packages.urllib3.exceptions import InsecureRequestWarning
+
+requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
+import urllib3
+
+urllib3.disable_warnings()
 
 
 def download(url, filename, file_hash_set=set()):
@@ -26,16 +33,19 @@ def download(url, filename, file_hash_set=set()):
         logger.warning('download failed, url: {}, content type is not pdf: {}'.format(url, r.headers['Content-type']))
         return
     if len(r.content) < 1048576:  # 1MB
-        logger.warning('skip file, content length too small, url: {}, report file size in bytes: {}'.format(url, len(r.content)))
+        logger.warning(
+            'skip file, content length too small, url: {}, report file size in bytes: {}'.format(url, len(r.content)))
         return
     if hashlib.md5(r.content).hexdigest() in file_hash_set:
-        logger.warning('skip file, content hash already exists, url: {}, report file size in bytes: {}'.format(url,                                                                                                    len(r.content)))
+        logger.warning('skip file, content hash already exists, url: {}, report file size in bytes: {}'.format(url, len(
+            r.content)))
         return
     else:
         file_hash_set.add(hashlib.md5(r.content).hexdigest())
     with open(os.path.join(os.getcwd(), output_dir, filename), 'wb') as f:
         f.write(r.content)
     logger.info('download complete, url: {}, filename: {}'.format(url, filename))
+
 
 def output_name_convention(cname, symbol, year):
     return '{}_{}_{}.pdf'.format(symbol, '-'.join(cname.split()), year)
@@ -88,8 +98,9 @@ formatter = CustomFormatter()
 
 
 def main():
-    df = pd.read_excel('../reference/HK-listedco_industrycode.xlsx')
-    for index, row in df.iterrows():
+    df = pd.read_excel('./HK-listedco_industrycode.xlsx')
+    banks = df[df['GICS Ind Name']=='Banks']
+    for index, row in banks.iterrows():
         ticker, cname = row["Ticker"], row["Name"]
         if not ticker or not isinstance(ticker, str) or not cname:
             continue
@@ -97,9 +108,22 @@ def main():
         symbol = ticker.split()[0]
         if not symbol.isdigit():
             continue
-
+        
+        url_get_id = "https://www1.hkexnews.hk/search/prefix.do?&callback=callback&lang=EN&type=A" \
+                     "&name={}&market=SEHK&_=1675904168784".format(symbol)
+        result = requests.get(url_get_id).content.decode('utf-8')[9:-3]
+        result = json.loads(result)
+        
+        stockId = -1
+        for stockInfo in result['stockInfo']:
+            if int(stockInfo['code']) == int(symbol):
+                stockId = stockInfo['stockId']
+                break
+        if stockId == -1:
+            continue
+        
         url = "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=EN&category=0&market=SEHK&searchType=1&documentType" \
-              "=&t1code=40000&t2Gcode=-2&t2code=-2&stockId={}&from={}&to={}&MB-Daterange=0&title= ".format(symbol,
+              "=&t1code=40000&t2Gcode=-2&t2code=-2&stockId={}&from={}&to={}&MB-Daterange=0&title= ".format(stockId,
                                                                                                            from_date,
                                                                                                            to_date)
         x = requests.get(url)
@@ -111,7 +135,6 @@ def main():
             link = each.a["href"]
             year = link.split("/")[4]
             url = 'https://www1.hkexnews.hk/{}'.format(link)
-            print(url)
 
             filename = output_name_convention(cname, symbol, year)
             download(url, filename)

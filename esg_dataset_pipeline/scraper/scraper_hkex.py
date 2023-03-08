@@ -123,7 +123,7 @@ def main():
             continue
         
         url = "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=EN&category=0&market=SEHK&searchType=1&documentType" \
-              "=&t1code=40000&t2Gcode=-2&t2code=-2&stockId={}&from={}&to={}&MB-Daterange=0&title= ".format(stockId,
+              "=-1&t1code=40000&t2Gcode=-2&t2code=40400&stockId={}&from={}&to={}&MB-Daterange=0&title= ".format(stockId,
                                                                                                            from_date,
                                                                                                            to_date)
         x = requests.get(url)

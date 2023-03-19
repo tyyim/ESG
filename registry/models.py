@@ -12,6 +12,7 @@ class Company(Base):
     exchange = Column(String)
     
     reports = relationship("Report", back_populates="company")
+    industries = relationship("Industry", secondary="company_industry", back_populates="companies")
 
 class Report(Base):
     __tablename__ = "report"
@@ -42,6 +43,8 @@ class Topic(Base):
     subtopics = relationship("Topic", back_populates="parent")
     documents = relationship("Document", secondary="document_topic", back_populates="topics")
     industries = relationship("Industry", secondary="topic_industry", back_populates="topics")
+    benchmarks = relationship("BenchMark", secondary="benchmark_topic", back_populates="topics")
+
 
 class Document(Base):
     __tablename__ = "document"

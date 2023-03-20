@@ -13,6 +13,7 @@ class Company(Base):
     
     reports = relationship("Report", back_populates="company")
     industries = relationship("Industry", secondary="company_industry", back_populates="companies")
+    categories = relationship("Category", secondary="category_company", back_populates="companies")
 
 class Report(Base):
     __tablename__ = "report"
@@ -31,6 +32,16 @@ class Industry(Base):
     
     companies = relationship("Company", secondary="company_industry", back_populates="industries")
     topics = relationship("Topic", secondary="topic_industry", back_populates="industries")
+    categories = relationship("Category", back_populates="industry")
+
+class Category(Base):
+    __tablename__ = "category"
+    id = Column(Integer, primary_key=True)
+    name = Column(String)
+    industry_id = Column(Integer, ForeignKey("industry.id"))
+    
+    industry = relationship("Industry", back_populates="categories")
+    companies = relationship("Company", back_populates="categories", secondary="category_company")
 
 class Topic(Base):
     __tablename__ = "topic"
@@ -90,6 +101,12 @@ benchmark_topic = Table("benchmark_topic", Base.metadata,
     Column("benchmark_id", Integer, ForeignKey("benchmark.id")),
     Column("topic_id", Integer, ForeignKey("topic.id"))
 )
+
+category_company = Table("category_company", Base.metadata,
+                         Column("id", Integer, primary_key=True),
+                         Column("category_id", Integer, ForeignKey("category.id")),
+                         Column("company_id", Integer, ForeignKey("company.id")))
+
 
 REGIONS = [
     "North America",

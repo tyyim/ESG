@@ -195,7 +195,12 @@ def load_dir(input_dir):
         logging.info("Extracting report: " + file)
 
         info = file.split("_")
-        ticker, name = info[0], " ".join(info[1].split("-"))
+        # fit no stock code
+        if len(info) == 3:
+            ticker, name = info[0], " ".join(info[1].split("-"))
+        else:
+            ticker, name = -1, " ".join(info[0].split("-"))
+
         date = info[-1].split(".")[0]
         report, year = file, date
         try:
@@ -214,6 +219,7 @@ def load_dir(input_dir):
             logging.info("Successfully Extracting report: " + file)
         except Exception:
             logging.warning("Something went wrong in file " + name)
+
 
     df = pd.DataFrame(res)
     df.to_csv("result.csv", index=False, sep=',')

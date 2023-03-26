@@ -50,7 +50,7 @@ openai.api_key = os.environ['OPENAI_API_KEY']
 logging.info('DEBUG Mode: {}'.format(DEBUG))
 
 # %%
-def train_topic_model(docs, min_samples=1, random_state=None, embeddings=None, embedding_model=None, umap_model=None, hdbscan_model=None, vectorizer_model=None, ctfidf_model=None, representation_model=None):
+def train_topic_model(docs, min_cluster_size=2, min_samples=1, random_state=None, embeddings=None, embedding_model=None, umap_model=None, hdbscan_model=None, vectorizer_model=None, ctfidf_model=None, representation_model=None):
     """_summary_
 
     :param docs: list of documents
@@ -76,7 +76,7 @@ def train_topic_model(docs, min_samples=1, random_state=None, embeddings=None, e
 
     if hdbscan_model is None:
         # Define HDBSCAN model to perform documents clustering
-        hdbscan_model = hdbscan.HDBSCAN(min_cluster_size=2,
+        hdbscan_model = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size,
                                         min_samples=min_samples,
                                         metric='euclidean',
                                         cluster_selection_method='eom',

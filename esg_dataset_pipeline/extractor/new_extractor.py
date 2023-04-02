@@ -17,7 +17,7 @@ def find_text_style(doc):
     font_counts = {}
 
     for page in doc:
-        blocks = page.getText("dict")["blocks"]
+        blocks = page.get_text("dict")["blocks"]
         for b in blocks:  # iterate through the text blocks
             if b['type'] == 0:  # block contains text
                 for l in b["lines"]:  # iterate through the text lines
@@ -46,7 +46,7 @@ def find_title_font(doc):
         largest_size = 0
         font = ""
 
-        blocks = page.getText("dict")["blocks"]
+        blocks = page.get_text("dict")["blocks"]
         for b in blocks:  # iterate through the text blocks
             if b['type'] == 0:  # block contains text
                 for l in b["lines"]:  # iterate through the text lines
@@ -95,7 +95,7 @@ def text_within_page(page, text_style, title_style):
     incomplete_sent = ""
     title = ""
 
-    blocks = page.getText("dict")["blocks"]
+    blocks = page.get_text("dict")["blocks"]
     for i in range(len(blocks)):
         b = blocks[i]
         if b["type"] == 0:
@@ -203,6 +203,7 @@ def load_dir(input_dir):
 
         date = info[-1].split(".")[0]
         report, year = file, date
+
         try:
             fname = str(pathlib.Path.cwd().joinpath(input_dir, file))
             data = pdf_to_txt(fname)
@@ -239,7 +240,7 @@ if __name__ == '__main__':
     # log = args.log
     log = 'extract-pdf_' + time.strftime('%Y-%m-%d_%H-%M-%S', time.localtime(time.time()))
     log_path = str(pathlib.Path.cwd().joinpath('log', log + ".log"))
-    logging.basicConfig(filename=log_path, filemode="w", format="%(asctime)s %(levelname)s: %(message)s",
+    logging.basicConfig(filename=log_path, filemode="w+", format="%(asctime)s %(levelname)s: %(message)s",
                         datefmt="%d-%m-%Y %H:%M:%S", level=logging.DEBUG)
     logger = logging.getLogger()
     console = logging.StreamHandler()

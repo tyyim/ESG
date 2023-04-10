@@ -19,3 +19,8 @@ __pycache__/
 02_extract-text/reports-database_*/
 temp
 gui.spec
+
+*.csv
+data/
+reference/
+tests/

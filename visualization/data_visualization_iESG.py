@@ -85,7 +85,9 @@ company_dict = {
     "UMPQUA HOLDINGS CORP": "Umpqua Holdings Corp",
     "UNITED OVERSEAS BANK LTD": "United Overseas Bank Ltd",
     "US BANCORP": "US Bancorp",
-    "WESTPAC BANKING CORP": "Westpac Banking Corp"
+    "WESTPAC BANKING CORP": "Westpac Banking Corp",
+    "WELLS FARGO & CO": "Wells Fargo & Co"
+
 }
 
 # A dictionary that stores the region information

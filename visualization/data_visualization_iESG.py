@@ -107,8 +107,8 @@ region_dict = {"United States": "North America",
                "Kuwait": "Middle East",
                "Hungary": "Europe",
                "Thailand": "ASEAN (Association of Southeast Asian Nations)",
-               "Japan": "Asia",
-               "South Korea": "Asia",
+               "Japan": "North Asia",
+               "South Korea": "North Asia",
                "China": "GC (Greater China)",
                "Brazil": "Latin America",
                "Netherlands": "Europe",
@@ -119,7 +119,7 @@ region_dict = {"United States": "North America",
                "Ecuador": "Latin America",
                "Argentina": "Latin America",
                "Germany": "Europe",
-               "Australia": "Asia"}
+               "Australia": "ANZ"}
 
 # Rename company name & add country column
 region_list = [" " for i in range(len(df_topic))]
@@ -135,8 +135,9 @@ for i in range(len(df_topic)):
     df_topic['country'][i] = country
     df_topic['region'][i] = region_dict[country]
 
-
-df_topic.head()
+# Compute the number of topics
+num_topic = len(df_topic['chatgpt_Headline_v3.2_Topic'].unique().tolist()) - 1
+print("num_topic: ", num_topic)
 
 
 # #### Data Preprocessing
@@ -162,12 +163,12 @@ def generate_para_words(year):
     
     for key, value in topic:
         
-        topic_para_words_dict = dict.fromkeys(range(33),0)
+        topic_para_words_dict = dict.fromkeys(range(num_topic),0)
     
         df_temp = df_topic[df_topic['company_name'] == key]
         df_temp = df_temp[df_temp['year']==year]
         # compute the total words of paragraphs
-        for j in range(33):
+        for j in range(num_topic):
             result = 0
             for m in range(len(list(df_temp[df_temp['chatgpt_Headline_v3.2_Topic'] == j]['text']))):
                 temp_list = list(df_temp[df_temp['chatgpt_Headline_v3.2_Topic'] == j]['text'])
@@ -178,9 +179,9 @@ def generate_para_words(year):
         company_topic_list.append([key, topic_para_words_dict])
     
     # store in the dataframe
-    topic_33_words = []
-    for i in range(33):
-        topic_33_words.append([])
+    topic_words = []
+    for i in range(num_topic):
+        topic_words.append([])
 
     company_name = []
     country = []
@@ -190,17 +191,14 @@ def generate_para_words(year):
         corresponding_country = df_topic[df_topic['company_name'] == company_topic_list[j][0]]['country'].tolist()[0]
         country.append(corresponding_country)
         region.append(region_dict[corresponding_country])
-        for i in range(33):
-            topic_33_words[i].append(company_topic_list[j][1][i])
+        for i in range(num_topic):
+            topic_words[i].append(company_topic_list[j][1][i])
 
-    dict_1 = {"company_name": company_name, "country": country, "region": region,
-          "T0": topic_33_words[0], "T1": topic_33_words[1], "T2": topic_33_words[2], "T3": topic_33_words[3], "T4": topic_33_words[4], 
-          "T5": topic_33_words[5], "T6": topic_33_words[6], "T7": topic_33_words[7], "T8": topic_33_words[8], "T9": topic_33_words[9],
-          "T10": topic_33_words[10], "T11": topic_33_words[11], "T12": topic_33_words[12], "T13": topic_33_words[13], "T14": topic_33_words[14],
-          "T15": topic_33_words[15], "T16": topic_33_words[16], "T17": topic_33_words[17], "T18": topic_33_words[18], "T19": topic_33_words[19],
-          "T20": topic_33_words[20], "T21": topic_33_words[21], "T22": topic_33_words[22], "T23": topic_33_words[23], "T24": topic_33_words[24],
-          "T25": topic_33_words[25], "T26": topic_33_words[26], "T27": topic_33_words[27], "T28": topic_33_words[28], "T29": topic_33_words[29],
-          "T30": topic_33_words[30], "T31": topic_33_words[31], "T32": topic_33_words[32]}
+    dict_1 = {"company_name": company_name, "country": country, "region": region}
+    for i in range(num_topic):
+        dict_key = "T" + str(i)
+        dict_1[dict_key] = topic_words[i]
+
     df_paragraph_words_sum = pd.DataFrame(dict_1)
     return df_paragraph_words_sum
 
@@ -214,20 +212,14 @@ df_2020 = generate_para_words(2020)
 df_2019 = generate_para_words(2019)
 # 2018
 df_2018 = generate_para_words(2018)
-df_2018.head()
 
+index_ = []
+for i in range(num_topic):
+    index_.append('T' + str(i))
 
-index_ = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6',
-       'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'T13', 'T14', 'T15', 'T16',
-       'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26', 'T27', 'T28',
-       'T29', 'T30', 'T31', 'T32']
-def figure_ranking(dataframe):
-    index_ = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6',
-       'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'T13', 'T14', 'T15', 'T16',
-       'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26', 'T27', 'T28',
-       'T29', 'T30', 'T31', 'T32']
+def figure_ranking(dataframe, index_):
     value = []
-    for j in range(33):
+    for j in range(num_topic):
         result = 0
         for i in range(len(dataframe[index_].values.tolist())):
             result += dataframe[index_].values.tolist()[i][j]
@@ -269,10 +261,9 @@ def year_2022_card():
             html.Br(),
             html.Label(dcc.Dropdown(
                 id='regions-dropdown-2022', clearable=False,
-                value='Europe', options=[
+                value=df_2022['region'].unique().tolist()[0], options=[
                     {'label': c, 'value': c}
-                    for c in ["ASEAN (Association of Southeast Asian Nations)", 
-                         "Europe", "Latin America"]
+                    for c in df_2022['region'].unique().tolist()
                 ])
             ),
             html.Br(),
@@ -287,7 +278,7 @@ def year_2022_card():
                 ])
             ]),
             dcc.Graph(id='graph1'),
-            dcc.Graph(figure = figure_ranking(df_2022)),
+            dcc.Graph(figure = figure_ranking(df_2022, index_)),
             html.H3("Comparison"),
             html.B(["Topics"]),
             html.Br(),
@@ -354,10 +345,9 @@ def year_2021_card():
             html.Br(),
             html.Label(dcc.Dropdown(
                 id='regions-dropdown-2021', clearable=False,
-                value='Europe', options=[
+                value=df_2021['region'].unique().tolist()[0], options=[
                     {'label': c, 'value': c}
-                    for c in ["ASEAN (Association of Southeast Asian Nations)", 
-                         "Europe", "GC (Greater China)", "Middle East", "North America"]
+                    for c in df_2021['region'].unique().tolist()
                 ])
             ),
             html.Br(),
@@ -372,7 +362,7 @@ def year_2021_card():
                 ])
             ]),
             dcc.Graph(id='graph4'),
-            dcc.Graph(figure = figure_ranking(df_2021)),
+            dcc.Graph(figure = figure_ranking(df_2021, index_)),
             html.H3("Comparison"),
             html.B(["Topics"]),
             html.Br(),
@@ -439,10 +429,9 @@ def year_2020_card():
             html.Br(),
             html.Label(dcc.Dropdown(
                 id='regions-dropdown-2020', clearable=False,
-                value='Europe', options=[
+                value=df_2020['region'].unique().tolist()[0], options=[
                     {'label': c, 'value': c}
-                    for c in ["ASEAN (Association of Southeast Asian Nations)", 
-                         "Europe", "GC (Greater China)", "North America"]
+                    for c in df_2020['region'].unique().tolist()
                 ])
             ),
             html.Br(),
@@ -457,7 +446,7 @@ def year_2020_card():
                 ])
             ]),
             dcc.Graph(id='graph7'),
-            dcc.Graph(figure = figure_ranking(df_2020)),
+            dcc.Graph(figure = figure_ranking(df_2020, index_)),
             html.H3("Comparison"),
             html.B(["Topics"]),
             html.Br(),
@@ -522,13 +511,9 @@ app.layout = html.Div(
     [Input("regions-dropdown-2022", "value")]
 )
 def update_figure_region(regions):
-    index_ = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6',
-       'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'T13', 'T14', 'T15', 'T16',
-       'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26', 'T27', 'T28',
-       'T29', 'T30', 'T31', 'T32']
     df_new = df_2022[df_2022['region'] == regions]
     value = []
-    for j in range(33):
+    for j in range(num_topic):
         result = 0
         for i in range(len(df_new[index_].values.tolist())):
             result += df_new[index_].values.tolist()[i][j]
@@ -588,13 +573,9 @@ def update_figure_topic_company(topics_companies):
     [Input("regions-dropdown-2021", "value")]
 )
 def update_figure_region(regions):
-    index_ = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6',
-       'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'T13', 'T14', 'T15', 'T16',
-       'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26', 'T27', 'T28',
-       'T29', 'T30', 'T31', 'T32']
     df_new = df_2021[df_2021['region'] == regions]
     value = []
-    for j in range(33):
+    for j in range(num_topic):
         result = 0
         for i in range(len(df_new[index_].values.tolist())):
             result += df_new[index_].values.tolist()[i][j]
@@ -655,13 +636,9 @@ def update_figure_topic_company(topics_companies):
     [Input("regions-dropdown-2020", "value")]
 )
 def update_figure_region(regions):
-    index_ = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6',
-       'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'T13', 'T14', 'T15', 'T16',
-       'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26', 'T27', 'T28',
-       'T29', 'T30', 'T31', 'T32']
     df_new = df_2020[df_2020['region'] == regions]
     value = []
-    for j in range(33):
+    for j in range(num_topic):
         result = 0
         for i in range(len(df_new[index_].values.tolist())):
             result += df_new[index_].values.tolist()[i][j]
@@ -726,7 +703,7 @@ def update_bi_comparison_2022(comp_first, comp_second):
     df_new = df_2022.loc[comp_list]
     company_1 = df_new['company_name'][comp_first]
     company_2 = df_new['company_name'][comp_second]
-    company = [company_1 for i in range(33)] + [company_2 for i in range(33)]
+    company = [company_1 for i in range(num_topic)] + [company_2 for i in range(num_topic)]
     value = df_new[index_].values.tolist()[0] + df_new[index_].values.tolist()[1]
     df = pd.DataFrame({"Topics":index_+index_, "Company": company, "Value": value})
     temp_df = df[df.Company.isin([company_1, company_2])]
@@ -749,7 +726,7 @@ def update_bi_comparison_2021(comp_first, comp_second):
     df_new = df_2021.loc[comp_list]
     company_1 = df_new['company_name'][comp_first]
     company_2 = df_new['company_name'][comp_second]
-    company = [company_1 for i in range(33)] + [company_2 for i in range(33)]
+    company = [company_1 for i in range(num_topic)] + [company_2 for i in range(num_topic)]
     value = df_new[index_].values.tolist()[0] + df_new[index_].values.tolist()[1]
     df = pd.DataFrame({"Topics":index_+index_, "Company": company, "Value": value})
     temp_df = df[df.Company.isin([company_1, company_2])]
@@ -772,7 +749,7 @@ def update_bi_comparison_2020(comp_first, comp_second):
     df_new = df_2020.loc[comp_list]
     company_1 = df_new['company_name'][comp_first]
     company_2 = df_new['company_name'][comp_second]
-    company = [company_1 for i in range(33)] + [company_2 for i in range(33)]
+    company = [company_1 for i in range(num_topic)] + [company_2 for i in range(num_topic)]
     value = df_new[index_].values.tolist()[0] + df_new[index_].values.tolist()[1]
     df = pd.DataFrame({"Topics":index_+index_, "Company": company, "Value": value})
     temp_df = df[df.Company.isin([company_1, company_2])]

@@ -13,7 +13,7 @@ from dash.dependencies import Input, Output
 # #### Load the dataset
 
 df_company = pd.read_csv("report_records.csv")
-df_topic = pd.read_excel("commercial_bank_iESG_manual_topic_reduction.xlsx")
+df_topic = pd.read_excel("commercial_bank_iESG_9May.xlsx")
 
 # A dictionary storing the company name
 company_dict = {

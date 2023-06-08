@@ -7,14 +7,16 @@ pip install -r requirements.txt
 ```
 
 ### Usage
-#### Business Ethics
-```
-python data_visualization_BE.py
-```
-Dash is running on http://127.0.0.1:8050/ 
 
-#### iESG
+#### You need to input three parameters
+- filepath: file path of topics cluster file
+- SASB_topic: SASB material topics like business ethics / iESG
+- whether_time_series: Plot the time-series diagram or not (0: not plot / 1: plot)
+
 ```
-python data_visualization_iESG.py
+python data_visualization_iESG.py --filepath "commercial_bank.HASE.iESG.6Jun.xlsx" --SASB_topic "iESG" --whether_time_series 0
 ```
-Dash is running on http://127.0.0.1:8050/ 
+
+```
+python data_visualization_iESG.py --filepath "commercial_bank.HASE.iESG.6Jun.xlsx" --SASB_topic "iESG" --whether_time_series 1
+```

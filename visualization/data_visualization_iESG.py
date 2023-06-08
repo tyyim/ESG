@@ -13,7 +13,7 @@ from dash.dependencies import Input, Output
 # #### Load the dataset
 
 df_company = pd.read_csv("report_records.csv")
-df_topic = pd.read_excel("commercial_bank_iESG_9May.xlsx")
+df_topic = pd.read_excel("commercial_bank.iESG.6Jun.xlsx")
 
 # A dictionary storing the company name
 company_dict = {
@@ -26,6 +26,7 @@ company_dict = {
     "BANK ARTHA GRAHA INTERNASIONAL TBK PT": "Bank Artha Graha Internasional Tbk PT",
     "BANK CENTRAL ASIA TBK PT": "Bank Central Asia Tbk PT",
     "BANK CIMB NIAGA TBK PT": "Bank CIMB Niaga Tbk PT",
+    "BANK DANAMON INDONESIA TBK PT":"Bank Danamon Indonesia Tbk PT",
     "BANK HAPOALIM BM": "Bank Hapoalim BM",
     "BANK MANDIRI PERSERO TBK PT": "Bank Mandiri Persero Tbk PT",
     "BANK NEGARA INDONESIA PERSE": "Bank Negara Indonesia Perse",
@@ -42,6 +43,7 @@ company_dict = {
     "CIMB GROUP HOLDINGS BHD": "CIMB Group Holdings Bhd",
     "CITIGROUP INC (CITI)": "Citigroup Inc (Citi)",
     "CITIZENS FINANCIAL GROUP INC": "Citizens Financial Group Inc",
+    "CHANG HWA COMMERCIAL BANK LTD":"Chang Hwa Commercial Bank Ltd",
     "COMERICA INC": "Comerica Inc",
     "CREDICORP LTD": "Credicorp Ltd",
     "CTBC FINANCIAL HOLDING CO LTD": "CTBC Financial Holding Co Ltd",
@@ -54,7 +56,9 @@ company_dict = {
     "FIRST INTERNET BANCORP": "First Internet Bancorp",
     "FIRST REPUBLIC BANK CA": "First Republic Bank/CA",
     "HANG SENG BANK LTD": "Hang Seng Bank Ltd",
+    "HUNTINGTON BANCSHARES INC OH":"Huntington Bancshares Inc OH",
     "INDUSTRIAL BANK OF KOREA": "Industrial Bank of Korea",
+    "INTESA SANPAOLO PRIVATE BANKING SPA":"Intesa sanpaolo Private Banking SPA",
     "KBC GROUP NV": "KBC Group NV",
     "KING'S TOWN BANK CO LTD": "King's Town Bank Co Ltd",
     "LAURENTIAN BANK OF CANADA": "Laurentian Bank of Canada",
@@ -74,6 +78,7 @@ company_dict = {
     "SANTANDER UK GROUP HOLDINGS PLC": "Santander UK Group Holdings PLC",
     "SIAM COMMERCIAL BANK PCL THE": "Siam Commercial Bank PCL/The",
     "SINOPAC FINANCIAL HOLDINGS CO LTD": "SinoPac Financial Holdings Co Ltd",
+    "SHINHAN FINANCIAL GROUP CO LTD":"SHINHAN FINANCIAL GROUP CO LTD",
     "STANDARD CHARTERED PLC": "Standard Chartered PLC",
     "SUNTRUST BANKS INC": "SunTrust Banks Inc",
     "SVB FINANCIAL GROUP": "SVB Financial Group",
@@ -86,7 +91,8 @@ company_dict = {
     "UNITED OVERSEAS BANK LTD": "United Overseas Bank Ltd",
     "US BANCORP": "US Bancorp",
     "WESTPAC BANKING CORP": "Westpac Banking Corp",
-    "WELLS FARGO & CO": "Wells Fargo & Co"
+    "WELLS FARGO & CO": "Wells Fargo & Co",
+    "BANCO DE CREDITO SOCIAL COOPERATIVO SA":"BANCO DE CREDITO SOCIAL COOPERATIVO SA"
 
 }
 
@@ -136,7 +142,7 @@ for i in range(len(df_topic)):
     df_topic['region'][i] = region_dict[country]
 
 # Compute the number of topics
-num_topic = len(df_topic['chatgpt_Headline_v3.2_Topic'].unique().tolist()) - 1
+num_topic = len(df_topic['chatgpt_Headline_Topic'].unique().tolist()) - 1
 print("num_topic: ", num_topic)
 
 
@@ -151,15 +157,15 @@ def generate_para_words(year):
     """
     company_topic_list = []
     if year == 2022:
-        topic = df_topic[df_topic['year'] == 2022].groupby('company_name')['chatgpt_Headline_v3.2_Topic']
+        topic = df_topic[df_topic['year'] == 2022].groupby('company_name')['chatgpt_Headline_Topic']
     elif year == 2021:
-        topic = df_topic[df_topic['year'] == 2021].groupby('company_name')['chatgpt_Headline_v3.2_Topic']
+        topic = df_topic[df_topic['year'] == 2021].groupby('company_name')['chatgpt_Headline_Topic']
     elif year == 2020:
-        topic = df_topic[df_topic['year'] == 2020].groupby('company_name')['chatgpt_Headline_v3.2_Topic']
+        topic = df_topic[df_topic['year'] == 2020].groupby('company_name')['chatgpt_Headline_Topic']
     elif year == 2019:
-        topic = df_topic[df_topic['year'] == 2019].groupby('company_name')['chatgpt_Headline_v3.2_Topic']
+        topic = df_topic[df_topic['year'] == 2019].groupby('company_name')['chatgpt_Headline_Topic']
     else:
-        topic = df_topic[df_topic['year'] == 2018].groupby('company_name')['chatgpt_Headline_v3.2_Topic']
+        topic = df_topic[df_topic['year'] == 2018].groupby('company_name')['chatgpt_Headline_Topic']
     
     for key, value in topic:
         
@@ -170,8 +176,8 @@ def generate_para_words(year):
         # compute the total words of paragraphs
         for j in range(num_topic):
             result = 0
-            for m in range(len(list(df_temp[df_temp['chatgpt_Headline_v3.2_Topic'] == j]['text']))):
-                temp_list = list(df_temp[df_temp['chatgpt_Headline_v3.2_Topic'] == j]['text'])
+            for m in range(len(list(df_temp[df_temp['chatgpt_Headline_Topic'] == j]['text']))):
+                temp_list = list(df_temp[df_temp['chatgpt_Headline_Topic'] == j]['text'])
                 word_list = temp_list[m].split(" ")
                 result += len(word_list)
             topic_para_words_dict[j] = result
@@ -273,7 +279,7 @@ def year_2022_card():
                 dcc.Dropdown(
                     id='topics-companies-dropdown-2022-2', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -286,7 +292,7 @@ def year_2022_card():
                 dcc.Dropdown(
                     id='topics-regions-dropdown-2022', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -297,7 +303,7 @@ def year_2022_card():
                 dcc.Dropdown(
                     id='topics-companies-dropdown-2022', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -324,7 +330,7 @@ def year_2022_card():
                 dcc.Dropdown(
                     id='topics-companies-dropdown-2022-3', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -357,7 +363,7 @@ def year_2021_card():
                 dcc.Dropdown(
                     id='topics-companies-dropdown-2021-2', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -370,7 +376,7 @@ def year_2021_card():
                 dcc.Dropdown(
                     id='topics-regions-dropdown-2021', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -381,7 +387,7 @@ def year_2021_card():
                 dcc.Dropdown(
                     id='topics-companies-dropdown-2021', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -408,7 +414,7 @@ def year_2021_card():
                 dcc.Dropdown(
                     id='topics-companies-dropdown-2021-3', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -441,7 +447,7 @@ def year_2020_card():
                 dcc.Dropdown(
                     id='topics-companies-dropdown-2020-2', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -454,7 +460,7 @@ def year_2020_card():
                 dcc.Dropdown(
                     id='topics-regions-dropdown-2020', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -465,7 +471,7 @@ def year_2020_card():
                 dcc.Dropdown(
                     id='topics-companies-dropdown-2020', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),
@@ -492,7 +498,7 @@ def year_2020_card():
                 dcc.Dropdown(
                     id='topics-companies-dropdown-2020-3', clearable=False,
                     value='T1', options=[
-                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_v3.2_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_v3.2_Topic_Representation'].tolist()[0], 'value': c}
+                    {'label': c + ": " + df_topic[df_topic['chatgpt_Headline_Topic'] == int(c.replace("T", ""))]['chatgpt_Headline_Topic_Representation'].tolist()[0], 'value': c}
                     for c in index_
                 ])
             ]),

@@ -252,6 +252,7 @@ def year_2022_card():
             ]),
             dcc.Graph(id="bi-comparison-2022"),
             html.H3("Comparison of the disclosure intensity between companies and the average disclosure intensity"),
+            html.Div(children="Choose the company to compare: "),
             html.Br(),
             html.Label([
                 dcc.Dropdown(
@@ -358,6 +359,7 @@ def year_2021_card():
             ]),
             dcc.Graph(id="bi-comparison-2021"),
             html.H3("Comparison of the disclosure intensity between companies and the average disclosure intensity"),
+            html.Div(children="Choose the company to compare: "),
             html.Br(),
             html.Label([
                 dcc.Dropdown(
@@ -464,6 +466,7 @@ def year_2020_card():
             ]),
             dcc.Graph(id="bi-comparison-2020"),
             html.H3("Comparison of the disclosure intensity between companies and the average disclosure intensity"),
+            html.Div(children="Choose the company to compare: "),
             html.Br(),
             html.Label([
                 dcc.Dropdown(
@@ -831,7 +834,7 @@ def update_bi_comparison_avg_2022(companies):
     temp_df = df[df.Company.isin([company_1, "AVG"])]
     fig = px.bar(temp_df, title='Comparision: ' + company_1 + ' | ' + "AVG", x="Topics", y="Value"
              , color="Company", template='plotly_white', color_discrete_sequence=px.colors.qualitative.Bold,
-            labels={'Company': 'Company', 'Topics': 'Topics'})
+            labels={'Company': 'Company', 'Topics': 'Topics'}, barmode="overlay")
     fig.update_layout(legend_orientation="h")
     fig.update_layout(legend=dict(x=0.1, y=1.1))
     fig.update_yaxes(title='', showticklabels=False)
@@ -852,7 +855,7 @@ def update_bi_comparison_avg_2021(companies):
     temp_df = df[df.Company.isin([company_1, "AVG"])]
     fig = px.bar(temp_df, title='Comparision: ' + company_1 + ' | ' + "AVG", x="Topics", y="Value"
              , color="Company", template='plotly_white', color_discrete_sequence=px.colors.qualitative.Bold,
-            labels={'Company': 'Company', 'Topics': 'Topics'})
+            labels={'Company': 'Company', 'Topics': 'Topics'}, barmode="overlay")
     fig.update_layout(legend_orientation="h")
     fig.update_layout(legend=dict(x=0.1, y=1.1))
     fig.update_yaxes(title='', showticklabels=False)
@@ -873,7 +876,7 @@ def update_bi_comparison_avg_2020(companies):
     temp_df = df[df.Company.isin([company_1, "AVG"])]
     fig = px.bar(temp_df, title='Comparision: ' + company_1 + ' | ' + "AVG", x="Topics", y="Value"
              , color="Company", template='plotly_white', color_discrete_sequence=px.colors.qualitative.Bold,
-            labels={'Company': 'Company', 'Topics': 'Topics'})
+            labels={'Company': 'Company', 'Topics': 'Topics'}, barmode="overlay")
     fig.update_layout(legend_orientation="h")
     fig.update_layout(legend=dict(x=0.1, y=1.1))
     fig.update_yaxes(title='', showticklabels=False)

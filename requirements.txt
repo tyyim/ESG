@@ -1,0 +1,132 @@
+aiohttp @ file:///Users/maury/Library/Caches/pypoetry/artifacts/46/4a/7a/4b22a38fbd3ae462072b4a0f5c5b07a287977fe0339a4d9808a203dd40/aiohttp-3.8.4-cp310-cp310-macosx_11_0_arm64.whl#sha256=1a45865451439eb320784918617ba54b7a377e3501fb70402ab84d38c2cd891b
+aiosignal @ file:///Users/maury/Library/Caches/pypoetry/artifacts/d5/80/e2/e1a48bb6ad80992699e2bc3b70b91198f794a2f3153958657ebbaa316e/aiosignal-1.3.1-py3-none-any.whl#sha256=f8376fb07dd1e86a584e4fcdec80b36b7f81aac666ebc724e2c090300dd83b17
+appnope @ file:///home/conda/feedstock_root/build_artifacts/appnope_1649077682618/work
+asttokens @ file:///home/conda/feedstock_root/build_artifacts/asttokens_1670263926556/work
+async-timeout @ file:///Users/maury/Library/Caches/pypoetry/artifacts/5e/15/15/173c5bae6f8d28fa399857d021326b2b05fc2debcbc7bcae7c5bf79891/async_timeout-4.0.2-py3-none-any.whl#sha256=8ca1e4fcf50d07413d66d1a5e416e42cfdf5851c981d679a09851a6853383b3c
+attrs @ file:///Users/maury/Library/Caches/pypoetry/artifacts/48/11/e5/f6b2735221d3a0dddea1312eb79319c0c9c01df7e857a0579481eb5c07/attrs-23.1.0-py3-none-any.whl#sha256=1f28b4522cdc2fb4256ac1a020c78acf9cba2c6b461ccd2c126f3aa8e8335d04
+backcall @ file:///home/conda/feedstock_root/build_artifacts/backcall_1592338393461/work
+backports.functools-lru-cache @ file:///home/conda/feedstock_root/build_artifacts/backports.functools_lru_cache_1618230623929/work
+bertopic @ file:///Users/maury/Library/Caches/pypoetry/artifacts/df/62/47/256f3952e8b723eb8813c91c869d55b4a827747a4c034add8eabd055f5/bertopic-0.15.0-py2.py3-none-any.whl#sha256=a5a04b32d496b1c32864a122d6ece795fbe008e32f6fc11539ff22799bc88cab
+blinker @ file:///Users/maury/Library/Caches/pypoetry/artifacts/10/55/3c/9133d2a493c62b0928ffa6011ab00b0bb8e07603f84b05968e621bdc5a/blinker-1.6.2-py3-none-any.whl#sha256=c3d739772abb7bc2860abf5f2ec284223d9ad5c76da018234f6f50d6f31ab1f0
+blis @ file:///Users/maury/Library/Caches/pypoetry/artifacts/94/4b/c8/fad415eb30f66ae68c8466a55432e3f9cf890a3d2dad2ae7f778e872cb/blis-0.7.9-cp310-cp310-macosx_11_0_arm64.whl#sha256=e85993364cae82707bfe7e637bee64ec96e232af31301e5c81a351778cb394b9
+catalogue @ file:///Users/maury/Library/Caches/pypoetry/artifacts/87/56/9c/61c93056f11f294365a984b07565cdc684ae700f4ad1a8ac8af80e4ac1/catalogue-2.0.8-py3-none-any.whl#sha256=2d786e229d8d202b4f8a2a059858e45a2331201d831e39746732daa704b99f69
+certifi @ file:///Users/maury/Library/Caches/pypoetry/artifacts/4b/e1/10/836277c8f1ab5973a4e6441976e538f76c9227f2979d8a9ecf54df5525/certifi-2023.5.7-py3-none-any.whl#sha256=c6c2e98f5c7869efca1f8916fed228dd91539f9f1b444c314c06eef02980c716
+charset-normalizer @ file:///Users/maury/Library/Caches/pypoetry/artifacts/a3/82/cb/58c106e2f825aead3f85ab8abab45d680b8ed965036ec04cb89aecc7b2/charset_normalizer-3.1.0-cp310-cp310-macosx_11_0_arm64.whl#sha256=04eefcee095f58eaabe6dc3cc2262f3bcd776d2c67005880894f447b3f2cb9c1
+click==8.1.3
+comm==0.1.4
+confection @ file:///Users/maury/Library/Caches/pypoetry/artifacts/3a/9c/e2/b873d2ed45659d168889cf7f5d7d27531bb8a847c7a7b1ecf7da1a22fc/confection-0.0.4-py3-none-any.whl#sha256=aeac5919ba770c7b281aa5863bb6b0efed42568a7ad8ea26b6cb632154503fb2
+contourpy @ file:///Users/maury/Library/Caches/pypoetry/artifacts/00/0b/30/4bafa31b3bb9bf8039d189a99ad96a3df07871b9e758ed2bd20755addf/contourpy-1.1.0-cp310-cp310-macosx_11_0_arm64.whl#sha256=dffcc2ddec1782dd2f2ce1ef16f070861af4fb78c69862ce0aab801495dda6a3
+cycler @ file:///Users/maury/Library/Caches/pypoetry/artifacts/ba/28/11/cf3c90b4ca621519019fffb7d9019a6a62f7219045ac852aeaa6d70eee/cycler-0.11.0-py3-none-any.whl#sha256=3a27e95f763a428a739d2add979fa7494c912a32c17c4c38c4d5f082cad165a3
+cymem @ file:///Users/maury/Library/Caches/pypoetry/artifacts/a8/1e/a7/bc2364de7210626d67084bb03ecd6c543148dcf500e0252dacd43efd7e/cymem-2.0.7-cp310-cp310-macosx_11_0_arm64.whl#sha256=42aedfd2e77aa0518a24a2a60a2147308903abc8b13c84504af58539c39e52a3
+Cython @ file:///Users/maury/Library/Caches/pypoetry/artifacts/e8/8c/44/bfee4381d65873f32644467a275db8c2ecf8bbb324f69d26f18d445c3a/Cython-0.29.35-py2.py3-none-any.whl#sha256=417703dc67c447089258ab4b3d217f9c03894574e4a0d6c50648a208bc8352bb
+debugpy @ file:///Users/ktietz/ci_310/debugpy_1643965577625/work
+decorator @ file:///home/conda/feedstock_root/build_artifacts/decorator_1641555617451/work
+executing @ file:///home/conda/feedstock_root/build_artifacts/executing_1667317341051/work
+fastjsonschema==2.18.1
+filelock @ file:///Users/maury/Library/Caches/pypoetry/artifacts/23/77/8c/5970bee2a88f5d046902b1d6750eb36928f71b04044eeb8acd0dc6c1fa/filelock-3.12.2-py3-none-any.whl#sha256=cbb791cdea2a72f23da6ac5b5269ab0a0d161e9ef0100e653b69049a7706d1ec
+Flask @ file:///Users/maury/Library/Caches/pypoetry/artifacts/fe/3e/fa/85a7f44ffd9bac0e05c91053c617aff75ae199201bb628d9f61bb4a6ee/Flask-2.3.2-py3-none-any.whl#sha256=77fd4e1249d8c9923de34907236b747ced06e5467ecac1a7bb7115ae0e9670b0
+fonttools @ file:///Users/maury/Library/Caches/pypoetry/artifacts/a5/04/20/388589b57d6b7dea457ac659118ea7dbe82e5251ab0f4f1de1ca96e474/fonttools-4.40.0-cp310-cp310-macosx_10_9_universal2.whl#sha256=b802dcbf9bcff74672f292b2466f6589ab8736ce4dcf36f48eb994c2847c4b30
+frozenlist @ file:///Users/maury/Library/Caches/pypoetry/artifacts/3a/69/a6/b1ee9fab1d2d0d6641577436320af378e54d263516fdfe0c230296ccf4/frozenlist-1.3.3-cp310-cp310-macosx_11_0_arm64.whl#sha256=b1c63e8d377d039ac769cd0926558bb7068a1f7abb0f003e3717ee003ad85530
+fsspec @ file:///Users/maury/Library/Caches/pypoetry/artifacts/7c/25/33/dc034bbd43aba104553a88f65527b499ccc111384e4c8836bbdd4ecd6d/fsspec-2023.6.0-py3-none-any.whl#sha256=1cbad1faef3e391fba6dc005ae9b5bdcbf43005c9167ce78c915549c352c869a
+gensim @ file:///Users/maury/Library/Caches/pypoetry/artifacts/74/ce/f8/b1e5d9c9d0c246ce7fe58fcfb471a2a8fca604f50831ddd440cc069765/gensim-4.2.0-cp310-cp310-macosx_10_9_universal2.whl#sha256=de68cdee678e63500c832cc17ed768c0fc22550f63782201a50f319a4a6fc385
+hdbscan @ file:///Users/maury/Library/Caches/pypoetry/artifacts/c5/c8/04/99391d6d6a69a70d0213bee63735ebed127a1a6f1333f85c238019017d/hdbscan-0.8.29.tar.gz#sha256=7e9d7351610eaadddb281e3149a74e22e329bc0b5325f631031d4b63a6a770ae
+huggingface-hub @ file:///Users/maury/Library/Caches/pypoetry/artifacts/6d/9d/34/99752696a7f46c3249ad837a51eeb2385848cfdcbd20bfc6e30911384d/huggingface_hub-0.15.1-py3-none-any.whl#sha256=05b0fb0abbf1f625dfee864648ac3049fe225ac4371c7bafaca0c2d3a2f83445
+idna @ file:///Users/maury/Library/Caches/pypoetry/artifacts/6c/c4/9a/4a40812e61d669fffc474987128ff48aab9be33cdddc5e5038bd96f4ac/idna-3.4-py3-none-any.whl#sha256=90b77e79eaa3eba6de819a0c442c0b4ceefc341a7a2ab77d7562bf49f425c5c2
+importlib-metadata @ file:///home/conda/feedstock_root/build_artifacts/importlib-metadata_1687138353019/work
+ipykernel @ file:///Users/runner/miniforge3/conda-bld/ipykernel_1655369698656/work
+ipython @ file:///Users/runner/miniforge3/conda-bld/ipython_1685727999785/work
+ipywidgets==8.1.1
+itsdangerous @ file:///Users/maury/Library/Caches/pypoetry/artifacts/2e/15/8d/e1a5243416994d875e03f548c0c5af64a08970297056408d4e67e6bc28/itsdangerous-2.1.2-py3-none-any.whl#sha256=2c2349112351b88699d8d4b6b075022c0808887cb7ad10069318a8b0bc88db44
+jedi @ file:///home/conda/feedstock_root/build_artifacts/jedi_1669134318875/work
+Jinja2 @ file:///Users/maury/Library/Caches/pypoetry/artifacts/49/36/ae/943f6cd852641f7249acddef711eb97d0c9ed91d7f435c798b6d7041ca/Jinja2-3.1.2-py3-none-any.whl#sha256=6088930bfe239f0e6710546ab9c19c9ef35e29792895fed6e6e31a023a182a61
+joblib @ file:///Users/maury/Library/Caches/pypoetry/artifacts/20/f2/f7/02e2a5cb33bf791b5d0944b1d1e10a01f82c8226a65e5f1244dd62ff09/joblib-1.2.0-py3-none-any.whl#sha256=091138ed78f800342968c523bdde947e7a305b8594b910a0fea2ab83c3c6d385
+jsonschema==4.19.1
+jsonschema-specifications==2023.7.1
+jupyter_client @ file:///home/conda/feedstock_root/build_artifacts/jupyter_client_1681432441054/work
+jupyter_core @ file:///private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_d1sy1hlz9t/croot/jupyter_core_1679906585151/work
+jupyterlab-widgets==3.0.9
+kaleido==0.2.1
+kiwisolver @ file:///Users/maury/Library/Caches/pypoetry/artifacts/0b/04/5a/46ced82f9c9dd9ed283485f2d896aa26e844d600909661242321326f85/kiwisolver-1.4.4-cp310-cp310-macosx_11_0_arm64.whl#sha256=c79ebe8f3676a4c6630fd3f777f3cfecf9289666c84e775a67d1d358578dc2e3
+langcodes @ file:///Users/maury/Library/Caches/pypoetry/artifacts/1c/9d/0c/2748ff5ae9d04e537e54a2b5e8ad3e59ab2a61f82dc245999100de33cf/langcodes-3.3.0-py3-none-any.whl#sha256=4d89fc9acb6e9c8fdef70bcdf376113a3db09b67285d9e1d534de6d8818e7e69
+libsvm @ file:///Users/maury/Library/Caches/pypoetry/artifacts/f2/b2/18/396852ce5be1ee7e3b282ab8360a4a4a6f81430307bb492dd2f1a1db18/libsvm-3.23.0.4.tar.gz#sha256=ea61c748b7baa75d7de8d8d3278614a0f66f32830e6828dd307fc69d20210463
+llvmlite @ file:///Users/maury/Library/Caches/pypoetry/artifacts/bb/28/2f/e92257365d42c03787a32daffb3407762a8212e38e8f0850d54c70ab6a/llvmlite-0.40.0-cp310-cp310-macosx_11_0_arm64.whl#sha256=b9d742b66023298532d0e7beddd3d9f04334c046df7a02a1ec2ba8b4046a978c
+MarkupSafe @ file:///Users/maury/Library/Caches/pypoetry/artifacts/c6/e4/f2/e709a7a754aeabff5e44b32de6ca3cd83bb13c2ee2dd5a42dcd9c06f70/MarkupSafe-2.1.3-cp310-cp310-macosx_10_9_universal2.whl#sha256=cd0f502fe016460680cd20aaa5a76d241d6f35a1c3350c474bac1273803893fa
+matplotlib @ file:///Users/maury/Library/Caches/pypoetry/artifacts/b7/d4/72/a8f2f665ca58ce52fb6c449a7f3d7156a7274b803d26868e0c8535981e/matplotlib-3.7.1-cp310-cp310-macosx_11_0_arm64.whl#sha256=544764ba51900da4639c0f983b323d288f94f65f4024dc40ecb1542d74dc0500
+matplotlib-inline @ file:///home/conda/feedstock_root/build_artifacts/matplotlib-inline_1660814786464/work
+mpmath @ file:///Users/maury/Library/Caches/pypoetry/artifacts/1c/fb/47/f07b13ae35a17918fa8c9fb49661f682e82dae30f527e9e3b11baf2735/mpmath-1.3.0-py3-none-any.whl#sha256=a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c
+multidict @ file:///Users/maury/Library/Caches/pypoetry/artifacts/2e/04/5c/344a95b52fad4a5a782a86e6b1cbf39cdac582480472f4cd259ddc296d/multidict-6.0.4-cp310-cp310-macosx_11_0_arm64.whl#sha256=d6d635d5209b82a3492508cf5b365f3446afb65ae7ebd755e70e18f287b0adf7
+murmurhash @ file:///Users/maury/Library/Caches/pypoetry/artifacts/fd/18/82/56ac61f74a1636f2a1a897ef81fe5dd158c455c53f5f0bacda93271c55/murmurhash-1.0.9-cp310-cp310-macosx_11_0_arm64.whl#sha256=5ef31b5c11be2c064dbbdd0e22ab3effa9ceb5b11ae735295c717c120087dd94
+nbformat==5.9.2
+nest-asyncio @ file:///home/conda/feedstock_root/build_artifacts/nest-asyncio_1664684991461/work
+networkx @ file:///Users/maury/Library/Caches/pypoetry/artifacts/f9/e4/07/c6e6f2e9002e9674f272b2317cbdf96703e583a730f47cbfd48509c613/networkx-3.1-py3-none-any.whl#sha256=4f33f68cb2afcf86f28a45f43efc27a9386b535d567d2127f8f61d51dec58d36
+nltk @ file:///Users/maury/Library/Caches/pypoetry/artifacts/b4/73/dd/f1ce1fb45c9c9c0875574961d008d03ec97fb83879d3474a8b7a8a8b80/nltk-3.8.1-py3-none-any.whl#sha256=fd5c9109f976fa86bcadba8f91e47f5e9293bd034474752e92a520f81c93dda5
+numba @ file:///Users/maury/Library/Caches/pypoetry/artifacts/9e/0e/28/3ab676b8ea133a01af9710c716d951533895165ff2174b2acc811c8a1d/numba-0.57.0-cp310-cp310-macosx_11_0_arm64.whl#sha256=6b3382c56d805ffcdc7b46eb69a906be733dd35b84be14abba8e5fd27d7916b2
+numpy @ file:///Users/maury/Library/Caches/pypoetry/artifacts/52/d8/8d/58f27488ab07c0480503ca7dc3eadf009c593bef87355c122672c904ac/numpy-1.24.3-cp310-cp310-macosx_11_0_arm64.whl#sha256=202de8f38fc4a45a3eea4b63e2f376e5f2dc64ef0fa692838e31a808520efaf7
+octis @ file:///Users/maury/Library/Caches/pypoetry/artifacts/84/b6/0f/2719960e51d3a1b658d0d898a1b208f5b1ddf5657e462651688c699335/octis-1.12.1-py2.py3-none-any.whl#sha256=c6e399119d6dc119105387e675e6d98da90f2e23c4ddfa1da965e9421999928d
+openai @ file:///Users/maury/Library/Caches/pypoetry/artifacts/02/72/26/d4b1a4f8ed4d70585a48b382dd267cb58849ee0ae2126cbc1242f58738/openai-0.27.8-py3-none-any.whl#sha256=e0a7c2f7da26bdbe5354b03c6d4b82a2f34bd4458c7a17ae1a7092c3e397e03c
+packaging @ file:///home/conda/feedstock_root/build_artifacts/packaging_1681337016113/work
+pandas @ file:///Users/maury/Library/Caches/pypoetry/artifacts/bc/11/ff/b3d7dcb89c2ea1c1c1a9a7f15705c8fe95bb98e5c7e2d56bf6c112df0a/pandas-2.0.2-cp310-cp310-macosx_11_0_arm64.whl#sha256=1eb09a242184092f424b2edd06eb2b99d06dc07eeddff9929e8667d4ed44e181
+parso @ file:///home/conda/feedstock_root/build_artifacts/parso_1638334955874/work
+pathy @ file:///Users/maury/Library/Caches/pypoetry/artifacts/cc/2e/e6/a59d9e83a134c297fd6f7f169ae21876d13c9663f4395ea511937459ab/pathy-0.10.2-py3-none-any.whl#sha256=681bc98dbff28e7de3e50efa8246910f727e8ac254c4318c47ce341f7c1ce21d
+pexpect @ file:///home/conda/feedstock_root/build_artifacts/pexpect_1667297516076/work
+pickleshare @ file:///home/conda/feedstock_root/build_artifacts/pickleshare_1602536217715/work
+Pillow @ file:///Users/maury/Library/Caches/pypoetry/artifacts/b7/8f/35/b5b2fa0f846768ef059c481305cf63e03a324255523a149c99aec3c002/Pillow-9.5.0-cp310-cp310-macosx_11_0_arm64.whl#sha256=d3d403753c9d5adc04d4694d35cf0391f0f3d57c8e0030aac09d7678fa8030aa
+platformdirs @ file:///home/conda/feedstock_root/build_artifacts/platformdirs_1687097136512/work
+plotly @ file:///Users/maury/Library/Caches/pypoetry/artifacts/91/e7/4e/e5d4ce51afdd8665b992e0b4a3794f109516df36423af48319c012a951/plotly-5.15.0-py2.py3-none-any.whl#sha256=3508876bbd6aefb8a692c21a7128ca87ce42498dd041efa5c933ee44b55aab24
+preshed @ file:///Users/maury/Library/Caches/pypoetry/artifacts/7c/84/fa/6ffa6b8df370fcd3dab704aa4dba00922c9ad0d3866a12bfc929b32474/preshed-3.0.8-cp310-cp310-macosx_11_0_arm64.whl#sha256=8e945fc814bdc29564a2ce137c237b3a9848aa1e76a1160369b6e0d328151fdd
+prompt-toolkit @ file:///home/conda/feedstock_root/build_artifacts/prompt-toolkit_1677600924538/work
+psutil @ file:///private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_1310b568-21f4-4cb0-b0e3-2f3d31e39728k9coaga5/croots/recipe/psutil_1656431280844/work
+ptyprocess @ file:///home/conda/feedstock_root/build_artifacts/ptyprocess_1609419310487/work/dist/ptyprocess-0.7.0-py2.py3-none-any.whl
+pure-eval @ file:///home/conda/feedstock_root/build_artifacts/pure_eval_1642875951954/work
+pyaml @ file:///Users/maury/Library/Caches/pypoetry/artifacts/8b/fc/2a/45a8800086365befc508826abe1692ef663b6ffa56b56015de75b385e1/pyaml-23.5.9-py3-none-any.whl#sha256=b7fa20b43c5b6e5c8b7406a2408fe533efd65a6459feff828f918342f043ef4c
+pydantic @ file:///Users/maury/Library/Caches/pypoetry/artifacts/d3/12/9e/38deddc641c65a9e727703bd134aaa0243f2a826aeb9777841e81349b7/pydantic-1.10.9-cp310-cp310-macosx_11_0_arm64.whl#sha256=3c52eb595db83e189419bf337b59154bdcca642ee4b2a09e5d7797e41ace783f
+Pygments @ file:///home/conda/feedstock_root/build_artifacts/pygments_1681904169130/work
+pynndescent @ file:///Users/maury/Library/Caches/pypoetry/artifacts/a1/42/f4/f578a8cb666db30ef5d4f547c05c227ff1cca8595a4fa05cf065091fed/pynndescent-0.5.10.tar.gz#sha256=5d5dc683c03ef55fe3ddf693859720ca18f85c6e6e5bb0b4f14870278d5288ad
+pyparsing @ file:///Users/maury/Library/Caches/pypoetry/artifacts/ed/be/5c/c590756bef96a128ffe8e1e0540d7762c12fb91d2a5d3f2b5ad96555d9/pyparsing-3.1.0-py3-none-any.whl#sha256=d554a96d1a7d3ddaf7183104485bc19fd80543ad6ac5bdb6426719d766fb06c1
+python-dateutil @ file:///home/conda/feedstock_root/build_artifacts/python-dateutil_1626286286081/work
+pytz @ file:///Users/maury/Library/Caches/pypoetry/artifacts/ef/d7/70/a6e3cca05c00e2f0aa43699df7c28ca8f9b4a568bbe20bcf32a2583e4d/pytz-2023.3-py2.py3-none-any.whl#sha256=a151b3abb88eda1d4e34a9814df37de2a80e301e68ba0fd856fb9b46bfbbbffb
+PyYAML @ file:///Users/maury/Library/Caches/pypoetry/artifacts/b7/39/92/8bdbcdf8ebd1fea6988a1f3f061f52aaaf2fbb8ec3af7618aebca532b7/PyYAML-6.0-cp310-cp310-macosx_11_0_arm64.whl#sha256=9df7ed3b3d2e0ecfe09e14741b857df43adb5a3ddadc919a2d94fbdf78fea53c
+pyzmq @ file:///private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_23n9bfwjq5/croot/pyzmq_1686601381911/work
+referencing==0.30.2
+regex @ file:///Users/maury/Library/Caches/pypoetry/artifacts/e1/6b/22/188f64a05c387c9dcd185f368950fd6f2f6840760348531f536056f4cc/regex-2023.6.3-cp310-cp310-macosx_11_0_arm64.whl#sha256=05ed27acdf4465c95826962528f9e8d41dbf9b1aa8531a387dee6ed215a3e9ef
+requests @ file:///Users/maury/Library/Caches/pypoetry/artifacts/eb/ea/f9/18e57d121e8db52265153ca64de6c444adc1c23239a161bfa2610cb588/requests-2.31.0-py3-none-any.whl#sha256=58cd2187c01e70e6e26505bca751777aa9f2ee0b7f4300988b709f44e013003f
+rpds-py==0.10.6
+safetensors @ file:///Users/maury/Library/Caches/pypoetry/artifacts/e6/be/fe/2b7e6349bb95c185aeb3380a0bdbc4c988486bdb49a51abcd49c5a442f/safetensors-0.3.1-cp310-cp310-macosx_12_0_arm64.whl#sha256=08c85c1934682f1e2cd904d38433b53cd2a98245a7cc31f5689f9322a2320bbf
+scikit-learn @ file:///Users/maury/Library/Caches/pypoetry/artifacts/d1/16/d3/1cdf7d8b794c9033031737e9376d46267a0b01ca22bc6967293b269768/scikit-learn-0.24.2.tar.gz#sha256=d14701a12417930392cd3898e9646cf5670c190b933625ebe7511b1f7d7b8736
+scikit-optimize @ file:///Users/maury/Library/Caches/pypoetry/artifacts/26/dd/16/9ac833aa995c2ee295838a5907fb7856de6cd45856606c1345d0e43052/scikit_optimize-0.9.0-py2.py3-none-any.whl#sha256=5a439a18232381fad4bda78e914b616416720708e67f123498d14bd2842d861a
+scipy @ file:///Users/maury/Library/Caches/pypoetry/artifacts/3b/d6/05/bece7809785dceaf557a74048972b6575785f477b7e6d00292a406a75e/scipy-1.9.3-cp310-cp310-macosx_12_0_arm64.whl#sha256=83b89e9586c62e787f5012e8475fbb12185bafb996a03257e9675cd73d3736dd
+seaborn @ file:///Users/maury/Library/Caches/pypoetry/artifacts/d7/ad/5c/2c4e4df336146c83be79cf1e8c313333273887eea57154e286a20cf6f6/seaborn-0.12.2-py3-none-any.whl#sha256=ebf15355a4dba46037dfd65b7350f014ceb1f13c05e814eda2c9f5fd731afc08
+sentence-transformers @ file:///Users/maury/Library/Caches/pypoetry/artifacts/2f/e1/41/96985506718e8e3d482b9c311f9ab6701606af8646f6d2877892ae09b3/sentence-transformers-2.2.2.tar.gz#sha256=dbc60163b27de21076c9a30d24b5b7b6fa05141d68cf2553fa9a77bf79a29136
+sentencepiece @ file:///Users/maury/Library/Caches/pypoetry/artifacts/00/13/71/56c7687aaab6c7d2de000319a2c1f7c4556a4afca13365c202df2e1475/sentencepiece-0.1.99-cp310-cp310-macosx_11_0_arm64.whl#sha256=be9cf5b9e404c245aeb3d3723c737ba7a8f5d4ba262ef233a431fa6c45f732a0
+setuptools-scm @ file:///Users/maury/Library/Caches/pypoetry/artifacts/b5/bf/b3/eea335c6fc3f3120338ddc1e4f2444653ef4036364e37035a47c3aa70c/setuptools_scm-7.1.0-py3-none-any.whl#sha256=73988b6d848709e2af142aa48c986ea29592bbcfca5375678064708205253d8e
+six @ file:///home/conda/feedstock_root/build_artifacts/six_1620240208055/work
+smart-open @ file:///Users/maury/Library/Caches/pypoetry/artifacts/6d/43/83/cc7197341d7bca7f1bfc0d3663e071ad6e31fbe7d6122d8d7dd620db9a/smart_open-6.3.0-py3-none-any.whl#sha256=b4c9ae193ad6d3e7add50944b86afa0d150bd821ab8ec21edb26d9a06b66f6a8
+spacy @ file:///Users/maury/Library/Caches/pypoetry/artifacts/9c/fe/08/4945d13ba2f21b5f9e41f49a4433eaed683c6e802ba37c691bb08cf06a/spacy-3.5.3-cp310-cp310-macosx_11_0_arm64.whl#sha256=0b628bdeb6484eb4bfb1141d43013420d0356fc111033430292aea29b34b79e3
+spacy-legacy @ file:///Users/maury/Library/Caches/pypoetry/artifacts/76/ef/eb/2e77629419bd1c862c6377f4162429f4bfe40febe324d130cb680c5ccc/spacy_legacy-3.0.12-py2.py3-none-any.whl#sha256=476e3bd0d05f8c339ed60f40986c07387c0a71479245d6d0f4298dbd52cda55f
+spacy-loggers @ file:///Users/maury/Library/Caches/pypoetry/artifacts/48/38/d1/2fdb4e9ffcff8a869b9894f6c81594ff1e5264adb797837bdbee86b74c/spacy_loggers-1.0.4-py3-none-any.whl#sha256=e050bf2e63208b2f096b777e494971c962ad7c1dc997641c8f95c622550044ae
+srsly @ file:///Users/maury/Library/Caches/pypoetry/artifacts/5f/e6/e0/2391cf31dbf2e2be1c97eeb97f05fb89c59f96103d79bc901e7c1d1fb6/srsly-2.4.6-cp310-cp310-macosx_11_0_arm64.whl#sha256=5a9833c0a870e17c67a9452ed107b3ec033fa5b7addead51af5977fdafd32452
+stack-data @ file:///home/conda/feedstock_root/build_artifacts/stack_data_1669632077133/work
+sympy @ file:///Users/maury/Library/Caches/pypoetry/artifacts/99/32/1d/b430f3989540e5c63375b6d864a86bc4853560f267417df2f5838bd349/sympy-1.12-py3-none-any.whl#sha256=c3588cd4295d0c0f603d0f2ae780587e64e2efeedb3521e46b9bb1d08d184fa5
+tenacity @ file:///Users/maury/Library/Caches/pypoetry/artifacts/ab/88/48/f3a13d3137d32dfc73a47a0e205ab329108d820e5b9cbe2318bceac6c0/tenacity-8.2.2-py3-none-any.whl#sha256=2f277afb21b851637e8f52e6a613ff08734c347dc19ade928e519d7d2d8569b0
+thinc @ file:///Users/maury/Library/Caches/pypoetry/artifacts/9f/78/1a/2511af8dd0722acab2f196166404ed6c3a406b96985381c7724aa2ef8b/thinc-8.1.10-cp310-cp310-macosx_11_0_arm64.whl#sha256=524e6eb2436084968db1a713cfb5ea99b1b2e3363330d4aac8a403487a16d7c2
+threadpoolctl @ file:///Users/maury/Library/Caches/pypoetry/artifacts/e2/f7/da/ccc013d429c3bff0f5b435dfadb922e4f2cbb5a38ebcd584c59548ab34/threadpoolctl-3.1.0-py3-none-any.whl#sha256=8b99adda265feb6773280df41eece7b2e6561b772d21ffd52e372f999024907b
+tokenizers @ file:///Users/maury/Library/Caches/pypoetry/artifacts/a0/56/fb/9c41eb74a988ad3410b64b76d61bb9448c99d3d4fa1e1f746fb40b2771/tokenizers-0.13.3-cp310-cp310-macosx_12_0_arm64.whl#sha256=4ef4c3e821730f2692489e926b184321e887f34fb8a6b80b8096b966ba663d07
+tomli @ file:///Users/maury/Library/Caches/pypoetry/artifacts/62/12/b6/6db9ebb9c8e1a6c5aa8a92ae73098d8119816b5e8507490916621bc305/tomli-2.0.1-py3-none-any.whl#sha256=939de3e7a6161af0c887ef91b7d41a53e7c5a1ca976325f429cb46ea9bc30ecc
+tomotopy @ file:///Users/maury/Library/Caches/pypoetry/artifacts/71/6b/b1/c3620b624585fb081bd6d8cf0a3f9305d96d31373a0a3f1410cfd4a114/tomotopy-0.12.4-cp310-cp310-macosx_11_0_arm64.whl#sha256=fbf0eb07a42cd25590071827f636ea4e434fadced0fd01922b50da0b4537fdb0
+torch @ file:///Users/maury/Library/Caches/pypoetry/artifacts/e0/c4/cf/b60ab562728bf63340872ea48fc545e73f85ab1f7566b9a8a6333b1699/torch-2.0.1-cp310-none-macosx_11_0_arm64.whl#sha256=787b5a78aa7917465e9b96399b883920c88a08f4eb63b5a5d2d1a16e27d2f89b
+torchvision @ file:///Users/maury/Library/Caches/pypoetry/artifacts/53/4b/d6/8b14ed9e9f05b36ad5e5d59123c744d81d86e1d454113ae8e6729ade1c/torchvision-0.15.2-cp310-cp310-macosx_11_0_arm64.whl#sha256=37eb138e13f6212537a3009ac218695483a635c404b6cc1d8e0d0d978026a86d
+tornado @ file:///private/var/folders/nz/j6p8yfhx1mv_0grj5xl4650h0000gp/T/abs_a61b4xoie9/croots/recipe/tornado_1662061692951/work
+tqdm @ file:///Users/maury/Library/Caches/pypoetry/artifacts/9d/70/e0/376626bb6c97bf03beef69752addc9634614f4aa7230c026be9497a185/tqdm-4.65.0-py3-none-any.whl#sha256=c4f53a17fe37e132815abceec022631be8ffe1b9381c2e6e30aa70edc99e9671
+traitlets @ file:///home/conda/feedstock_root/build_artifacts/traitlets_1675110562325/work
+transformers @ file:///Users/maury/Library/Caches/pypoetry/artifacts/db/bc/15/5bbf10dc2c9553b693a20badc74a29b59a1cb8506607354776a13ca34d/transformers-4.30.2-py3-none-any.whl#sha256=c332e3a3097f9ed89ce556b403251235931c00237b8bc2d7adaa19d226c13f1d
+typer @ file:///Users/maury/Library/Caches/pypoetry/artifacts/50/63/56/187661e9fa8660384cf5739c3929a15a03012c61cb4f1033dec6b8d0a9/typer-0.7.0-py3-none-any.whl#sha256=b5e704f4e48ec263de1c0b3a2387cd405a13767d2f907f44c1a08cbad96f606d
+typing_extensions @ file:///home/conda/feedstock_root/build_artifacts/typing_extensions_1685704949284/work
+tzdata @ file:///Users/maury/Library/Caches/pypoetry/artifacts/44/05/5b/db9eccd3e40d551ba40b0be65d457aa665bdce574fe474ccc070461f70/tzdata-2023.3-py2.py3-none-any.whl#sha256=7e65763eef3120314099b6939b5546db7adce1e7d6f2e179e3df563c70511eda
+umap-learn @ file:///Users/maury/Library/Caches/pypoetry/artifacts/e7/de/84/039bb2e981f1f407a25e389e4802b90326708bee0f5ffa9d5ab19b0dd5/umap-learn-0.5.3.tar.gz#sha256=dbd57cb181c2b66d238acb5635697526bf24c798082daed0cf9b87f6a3a6c0c7
+urllib3 @ file:///Users/maury/Library/Caches/pypoetry/artifacts/c2/64/64/f77ba68340d40fa33e10a5daf6038f0b1b064231bbe475d14a141a818b/urllib3-2.0.3-py3-none-any.whl#sha256=48e7fafa40319d358848e1bc6809b208340fafe2096f1725d05d67443d0483d1
+wasabi @ file:///Users/maury/Library/Caches/pypoetry/artifacts/a6/6b/1c/67a222edfa03e803ac3a07a7896cd974da2366c853393a5605642cb87e/wasabi-1.1.2-py3-none-any.whl#sha256=0a3f933c4bf0ed3f93071132c1b87549733256d6c8de6473c5f7ed2e171b5cf9
+wcwidth @ file:///home/conda/feedstock_root/build_artifacts/wcwidth_1673864653149/work
+Werkzeug @ file:///Users/maury/Library/Caches/pypoetry/artifacts/40/5c/7e/a26f272a7e9c86b53b3cd8ca3a60d0be5e179202a49b24128422dc8439/Werkzeug-2.3.6-py3-none-any.whl#sha256=935539fa1413afbb9195b24880778422ed620c0fc09670945185cce4d91a8890
+widgetsnbextension==4.0.9
+yarl @ file:///Users/maury/Library/Caches/pypoetry/artifacts/47/fa/49/ab14ea87a4cf23728668e20516bbad615fe93b71ad1895a02446d1431a/yarl-1.9.2-cp310-cp310-macosx_11_0_arm64.whl#sha256=c0c77533b5ed4bcc38e943178ccae29b9bcf48ffd1063f5821192f23a1bd27b9
+zipp @ file:///home/conda/feedstock_root/build_artifacts/zipp_1677313463193/work

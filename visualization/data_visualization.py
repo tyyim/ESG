@@ -146,9 +146,9 @@ def figure_ranking(dataframe, index_):
             result += dataframe[index_].values.tolist()[i][j]
         value.append(result/len(dataframe[index_].values.tolist()))
     df = pd.DataFrame({"Topics":index_, "Value": value})
-    layout = go.Layout(title="Overall Disclosure Intensity Ranking",
+    layout = go.Layout(title="Overall Disclosure Word Count Ranking",
                   xaxis=dict(title="Topics"),
-                  yaxis=dict(title="Disclosure Intensity"))
+                  yaxis=dict(title="Disclosure Word Counts"))
     data = [go.Bar(
         x=df.sort_values("Value",ascending=False)["Topics"].values.tolist(),
         y=df.sort_values("Value",ascending=False)["Value"].values.tolist())]
@@ -160,7 +160,7 @@ def description_card(SASB_topic):
     """
     return: A Div containing dashboard title & descriptions.
     """
-    headlines = "Welcome to the Dashboard: Display of disclosure intensity of " + SASB_topic
+    headlines = "Welcome to the Dashboard: Display of disclosure word counts of " + SASB_topic
     return html.Div(
         id="description-card",
         children=[
@@ -224,7 +224,7 @@ def year_2022_card():
                 ])
             ]),
             dcc.Graph(id='graph3'),
-            html.H3("Comparison of disclosure intensity for two companies"),
+            html.H3("Comparison of disclosure word counts for two companies"),
             html.Div(children="Choose two companies to compare: "),
             dcc.Dropdown(
                     id='companies-dropdown-2022-1', clearable=False,
@@ -251,7 +251,7 @@ def year_2022_card():
                 ])
             ]),
             dcc.Graph(id="bi-comparison-2022"),
-            html.H3("Comparison of the disclosure intensity between companies and the average disclosure intensity"),
+            html.H3("Comparison of the disclosure word counts between companies and the average disclosure word counts"),
             html.Div(children="Choose the company to compare: "),
             html.Br(),
             html.Label([
@@ -331,7 +331,7 @@ def year_2021_card():
                 ])
             ]),
             dcc.Graph(id='graph6'),
-            html.H3("Comparison of disclosure intensity for two companies"),
+            html.H3("Comparison of disclosure word counts for two companies"),
             html.Div(children="Choose two companies to compare: "),
             dcc.Dropdown(
                     id='companies-dropdown-2021-1', clearable=False,
@@ -358,7 +358,7 @@ def year_2021_card():
                 ])
             ]),
             dcc.Graph(id="bi-comparison-2021"),
-            html.H3("Comparison of the disclosure intensity between companies and the average disclosure intensity"),
+            html.H3("Comparison of the disclosure word counts between companies and the average disclosure word counts"),
             html.Div(children="Choose the company to compare: "),
             html.Br(),
             html.Label([
@@ -438,7 +438,7 @@ def year_2020_card():
                 ])
             ]),
             dcc.Graph(id='graph9'),
-            html.H3("Comparison of disclosure intensity for two companies"),
+            html.H3("Comparison of disclosure word counts for two companies"),
             html.Div(children="Choose two companies to compare: "),
             dcc.Dropdown(
                     id='companies-dropdown-2020-1', clearable=False,
@@ -465,7 +465,7 @@ def year_2020_card():
                 ])
             ]),
             dcc.Graph(id="bi-comparison-2020"),
-            html.H3("Comparison of the disclosure intensity between companies and the average disclosure intensity"),
+            html.H3("Comparison of the disclosure word counts between companies and the average disclosure word counts"),
             html.Div(children="Choose the company to compare: "),
             html.Br(),
             html.Label([
@@ -537,9 +537,9 @@ def update_figure_region(regions):
             result += df_new[index_].values.tolist()[i][j]
         value.append(result/len(df_new[index_].values.tolist()))
     df = pd.DataFrame({"Topics":index_, "Value": value})
-    layout = go.Layout(title="Disclosure Intensity Ranking per Region",
+    layout = go.Layout(title="disclosure word counts Ranking per Region",
                   xaxis=dict(title="Topics"),
-                  yaxis=dict(title="Disclosure Intensity"))
+                  yaxis=dict(title="disclosure word counts"))
     data = [go.Bar(
         x=df.sort_values("Value",ascending=False)["Topics"].values.tolist(),
         y=df.sort_values("Value",ascending=False)["Value"].values.tolist(), marker_color="green")]
@@ -564,9 +564,9 @@ def update_figure_topic_region(topics_regions):
                 continue
         value.append(result/num)
     df = pd.DataFrame({'region': df_2022['region'].unique().tolist(), topics_regions: value})
-    layout = go.Layout(title="Disclosure Intensity Comparison by Region",
+    layout = go.Layout(title="disclosure word counts Comparison by Region",
                   xaxis=dict(title="Regions"),
-                  yaxis=dict(title="Disclosure Intensity"))
+                  yaxis=dict(title="disclosure word counts"))
     data = [go.Bar(
         x=df['region'],
         y=df[topics_regions])]
@@ -578,9 +578,9 @@ def update_figure_topic_region(topics_regions):
 )
 def update_figure_topic_company(topics_companies):
     df_new = df_2022[['company_name', topics_companies]]
-    layout = go.Layout(title="Disclosure Intensity Comparison by Company",
+    layout = go.Layout(title="disclosure word counts Comparison by Company",
                   xaxis=dict(title="Companies"),
-                  yaxis=dict(title="Disclosure Intensity"))
+                  yaxis=dict(title="disclosure word counts"))
     data = [go.Bar(
         x=df_new['company_name'],
         y=df_new[topics_companies])]
@@ -599,9 +599,9 @@ def update_figure_region(regions):
             result += df_new[index_].values.tolist()[i][j]
         value.append(result/len(df_new[index_].values.tolist()))
     df = pd.DataFrame({"Topics":index_, "Value": value})
-    layout = go.Layout(title="Disclosure Intensity Ranking per Region",
+    layout = go.Layout(title="disclosure word counts Ranking per Region",
                   xaxis=dict(title="Topics"),
-                  yaxis=dict(title="Disclosure Intensity"))
+                  yaxis=dict(title="disclosure word counts"))
     data = [go.Bar(
         x=df.sort_values("Value",ascending=False)["Topics"].values.tolist(),
         y=df.sort_values("Value",ascending=False)["Value"].values.tolist(), marker_color="green")]
@@ -627,9 +627,9 @@ def update_figure_topic_region(topics_regions):
                 continue
         value.append(result/num)
     df = pd.DataFrame({'region': df_2021['region'].unique().tolist(), topics_regions: value})
-    layout = go.Layout(title="Disclosure Intensity Comparison by Region",
+    layout = go.Layout(title="disclosure word counts Comparison by Region",
                   xaxis=dict(title="Regions"),
-                  yaxis=dict(title="Disclosure Intensity"))
+                  yaxis=dict(title="disclosure word counts"))
     data = [go.Bar(
         x=df['region'],
         y=df[topics_regions])]
@@ -641,9 +641,9 @@ def update_figure_topic_region(topics_regions):
 )
 def update_figure_topic_company(topics_companies):
     df_new = df_2021[['company_name', topics_companies]]
-    layout = go.Layout(title="Disclosure Intensity Comparison by Company",
+    layout = go.Layout(title="disclosure word counts Comparison by Company",
                   xaxis=dict(title="Companies"),
-                  yaxis=dict(title="Disclosure Intensity"))
+                  yaxis=dict(title="disclosure word counts"))
     data = [go.Bar(
         x=df_new['company_name'],
         y=df_new[topics_companies])]
@@ -662,9 +662,9 @@ def update_figure_region(regions):
             result += df_new[index_].values.tolist()[i][j]
         value.append(result/len(df_new[index_].values.tolist()))
     df = pd.DataFrame({"Topics":index_, "Value": value})
-    layout = go.Layout(title="Disclosure Intensity Ranking per Region",
+    layout = go.Layout(title="disclosure word counts Ranking per Region",
                   xaxis=dict(title="Topics"),
-                  yaxis=dict(title="Disclosure Intensity"))
+                  yaxis=dict(title="disclosure word counts"))
     data = [go.Bar(
         x=df.sort_values("Value",ascending=False)["Topics"].values.tolist(),
         y=df.sort_values("Value",ascending=False)["Value"].values.tolist(), marker_color="green")]
@@ -690,9 +690,9 @@ def update_figure_topic_region(topics_regions):
                 continue
         value.append(result/num)
     df = pd.DataFrame({'region': df_2020['region'].unique().tolist(), topics_regions: value})
-    layout = go.Layout(title="Disclosure Intensity Comparison by Region",
+    layout = go.Layout(title="disclosure word counts Comparison by Region",
                   xaxis=dict(title="Regions"),
-                  yaxis=dict(title="Disclosure Intensity"))
+                  yaxis=dict(title="disclosure word counts"))
     data = [go.Bar(
         x=df['region'],
         y=df[topics_regions])]
@@ -704,9 +704,9 @@ def update_figure_topic_region(topics_regions):
 )
 def update_figure_topic_company(topics_companies):
     df_new = df_2020[['company_name', topics_companies]]
-    layout = go.Layout(title="Disclosure Intensity Comparison by Company",
+    layout = go.Layout(title="disclosure word counts Comparison by Company",
                   xaxis=dict(title="Companies"),
-                  yaxis=dict(title="Disclosure Intensity"))
+                  yaxis=dict(title="disclosure word counts"))
     data = [go.Bar(
         x=df_new['company_name'],
         y=df_new[topics_companies])]
